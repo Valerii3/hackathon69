@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Agent Manager</h2>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/" class="nav-link active">Main Dashboard</a></li>
+                    <li><a href="/applications" class="nav-link">Applications</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Agent Manager Dashboard</h1>
+                <p>Upload your CV and start the agent orchestration process</p>
+            </div>
+
+            <div class="form-container">
+                <!-- File Upload Section -->
+                <div class="form-section">
+                    <h3>1. Upload CV</h3>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <div class="upload-content">
+                            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7,10 12,15 17,10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <p>Click to upload or drag and drop your CV (PDF only)</p>
+                            <input type="file" id="cvFile" accept=".pdf" style="display: none;">
+                        </div>
+                    </div>
+                    <div id="fileStatus" class="file-status"></div>
+                </div>
+
+                <!-- Job URLs Section -->
+                <div class="form-section">
+                    <h3>2. Job URLs</h3>
+                    <div id="urlList" class="url-list">
+                        <div class="url-item">
+                            <input type="url" class="form-input url-input" placeholder="Enter job application URL" value="https://github.com/SimplifyJobs/Summer2026-Internships">
+                            <button type="button" class="remove-url-btn" onclick="removeUrl(this)" style="display: none;">×</button>
+                        </div>
+                    </div>
+                    <button type="button" id="addUrlBtn" class="add-url-btn">+ Add URL</button>
+                    <small class="form-help">Add multiple job URLs to process</small>
+                </div>
+
+                <!-- Start Button -->
+                <div class="form-section">
+                    <button id="startButton" class="start-button" disabled>
+                        <span class="button-text">Start Agents</span>
+                        <span class="button-spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <h3>Results</h3>
+                <div id="resultsContent" class="results-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
