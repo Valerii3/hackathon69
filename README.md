@@ -25,6 +25,14 @@ The job application process is time-consuming and repetitive. Job seekers often 
 - **Information Gathering**: Collect insights about phone screen experiences and company insights
 - **Time Management**: Run multiple research tasks concurrently to save time
 
+## Screenshots
+
+[Watch Demo Version](https://x.com/Valerii__Ov/status/1965966258966614016)
+
+<p align="center">
+  <img src="screenshot.png" alt="Image 1" width="75%"/>
+</p>
+
 ## Features
 
 ### 🤖 **Multi-Agent Orchestration**
