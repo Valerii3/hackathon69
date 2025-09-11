@@ -38,8 +38,9 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Setup templates
 templates = Jinja2Templates(directory="templates")
 
-# Global variable to store uploaded file path
+# Global variables to store uploaded file path and agent results
 uploaded_cv_path: Optional[Path] = None
+stored_results: Dict[str, Any] = {}
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
@@ -124,6 +125,15 @@ async def start_agents(
             companies=company_list
         )
         
+        # Store results globally for the applications page
+        global stored_results
+        stored_results = {
+            "job_url": job_url,
+            "company": company_list[0],
+            "results": results,
+            "timestamp": asyncio.get_event_loop().time()
+        }
+        
         return JSONResponse(
             content={
                 "message": "Agents completed successfully",
@@ -160,6 +170,19 @@ async def get_status():
     else:
         return JSONResponse(
             content={"file_uploaded": False}
+        )
+
+@app.get("/results")
+async def get_results():
+    """Get stored agent results"""
+    global stored_results
+    
+    if stored_results:
+        return JSONResponse(content=stored_results)
+    else:
+        return JSONResponse(
+            status_code=404,
+            content={"error": "No results available"}
         )
 
 if __name__ == "__main__":

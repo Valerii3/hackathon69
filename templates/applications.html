@@ -28,20 +28,360 @@
                 <p>Track and manage your job applications</p>
             </div>
 
-            <div class="empty-content">
-                <div class="empty-placeholder">
-                    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14,2 14,8 20,8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10,9 9,9 8,9"></polyline>
-                    </svg>
-                    <h3>Applications Coming Soon</h3>
-                    <p>This page will show your job application history and status.</p>
+            <div class="applications-container">
+                <div id="no-results" class="no-results" style="display: none;">
+                    <div class="empty-placeholder">
+                        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                        <h3>No Agent Results Yet</h3>
+                        <p>Run the agents from the main dashboard to see company research results here.</p>
+                    </div>
+                </div>
+                
+                <div id="company-card" class="company-card" style="display: none;">
+                    <div class="company-header" onclick="toggleCompany('company')">
+                        <div class="company-info">
+                            <h3 id="company-name">Loading...</h3>
+                            <p class="company-status">✅ Application Submitted</p>
+                        </div>
+                        <div class="expand-icon" id="company-icon">▼</div>
+                    </div>
+                    
+                    <div class="company-details" id="company-details" style="display: none;">
+                        <!-- Culture Research Results -->
+                        <div class="info-section">
+                            <h4>🏢 Company Culture & Values</h4>
+                            <div class="info-content">
+                                <div id="values-grid" class="values-grid">
+                                    <!-- Values will be populated dynamically -->
+                                </div>
+                                
+                                <div id="mission-statement" class="mission-statement" style="display: none;">
+                                    <h5>🚀 Mission Statement</h5>
+                                    <p id="mission-text"></p>
+                                </div>
+
+                                <div id="candidate-profile" class="candidate-profile" style="display: none;">
+                                    <h5>👥 What They Look For</h5>
+                                    <ul id="candidate-qualities"></ul>
+                                </div>
+
+                                <div id="benefits" class="benefits" style="display: none;">
+                                    <h5>💼 Employee Benefits</h5>
+                                    <ul id="benefits-list"></ul>
+                                </div>
+
+                                <div id="company-culture" class="company-culture" style="display: none;">
+                                    <h5>🏢 Company Culture</h5>
+                                    <p id="culture-text"></p>
+                                </div>
+
+                                <div id="leadership" class="leadership" style="display: none;">
+                                    <h5>👑 Leadership Insights</h5>
+                                    <p id="leadership-text"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interview Tips -->
+                        <div class="info-section">
+                            <h4>🎯 Interview Tips & Process</h4>
+                            <div class="info-content">
+                                <div id="interview-process" class="interview-process" style="display: none;">
+                                    <h5>📋 Interview Process</h5>
+                                    <p id="process-text"></p>
+                                </div>
+
+                                <div id="behavioral-questions" class="behavioral-questions" style="display: none;">
+                                    <h5>🎯 Behavioral Questions</h5>
+                                    <ul id="behavioral-list"></ul>
+                                </div>
+
+                                <div id="technical-questions" class="technical-questions" style="display: none;">
+                                    <h5>💻 Technical Questions</h5>
+                                    <ul id="technical-list"></ul>
+                                </div>
+
+                                <div id="tips-advice" class="tips-advice" style="display: none;">
+                                    <h5>💡 Tips & Advice</h5>
+                                    <ul id="tips-list"></ul>
+                                </div>
+
+                                <div id="challenges" class="challenges" style="display: none;">
+                                    <h5>⚠️ Common Challenges</h5>
+                                    <ul id="challenges-list"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn Connections -->
+                        <div class="info-section">
+                            <h4>🔗 LinkedIn Connections</h4>
+                            <div class="info-content">
+                                <p class="section-description">People from Aquatic Capital Management you've connected with:</p>
+                                <div class="linkedin-connections">
+                                    <div class="connection-item">
+                                        <a href="https://linkedin.com/in/george-saklatvala" target="_blank" class="connection-link">
+                                            <div class="connection-info">
+                                                <h6>George Saklatvala</h6>
+                                                <span class="connection-status pending">⏳ Pending</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="connection-item">
+                                        <a href="https://linkedin.com/in/misha-maksimov" target="_blank" class="connection-link">
+                                            <div class="connection-info">
+                                                <h6>💻 Misha (Mike) Maksimov</h6>
+                                                <span class="connection-status pending">⏳ Pending</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="connection-item">
+                                        <a href="https://linkedin.com/in/lorenzo-vitale" target="_blank" class="connection-link">
+                                            <div class="connection-info">
+                                                <h6>Lorenzo Vitale</h6>
+                                                <span class="connection-status pending">⏳ Pending</span>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Application Status -->
+                        <div class="info-section">
+                            <h4>📊 Application Status</h4>
+                            <div class="info-content">
+                                <div class="status-timeline">
+                                    <div class="timeline-item completed">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h6>Application Submitted</h6>
+                                            <p>CV and application materials sent</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item pending">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h6>Resume Screening</h6>
+                                            <p>Awaiting initial review</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item pending">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h6>Online Assessment</h6>
+                                            <p>Technical test (if selected)</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item pending">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h6>Onsite Interview</h6>
+                                            <p>Final interview round</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+        // Load agent results when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgentResults();
+        });
+
+        async function loadAgentResults() {
+            try {
+                const response = await fetch('/results');
+                if (response.ok) {
+                    const data = await response.json();
+                    displayResults(data);
+                } else {
+                    showNoResults();
+                }
+            } catch (error) {
+                console.error('Error loading results:', error);
+                showNoResults();
+            }
+        }
+
+        function displayResults(data) {
+            const companyCard = document.getElementById('company-card');
+            const noResults = document.getElementById('no-results');
+            
+            // Show company card, hide no results
+            companyCard.style.display = 'block';
+            noResults.style.display = 'none';
+            
+            // Update company name
+            document.getElementById('company-name').textContent = data.company;
+            
+            // Find culture research and phone screen results
+            let cultureResult = null;
+            let phoneScreenResult = null;
+            
+            for (const result of data.results) {
+                if (result.agent === 'CultureResearchAgent' || (result.result && result.result.company_name)) {
+                    cultureResult = result.result || result;
+                } else if (result.agent === 'PhoneScreenAgent' || (result.result && result.result.reddit_post_url)) {
+                    phoneScreenResult = result.result || result;
+                }
+            }
+            
+            // Display culture research results
+            if (cultureResult) {
+                displayCultureResults(cultureResult);
+            }
+            
+            // Display phone screen results
+            if (phoneScreenResult) {
+                displayPhoneScreenResults(phoneScreenResult);
+            }
+        }
+
+        function displayCultureResults(result) {
+            // Core values
+            if (result.core_values && result.core_values.length > 0) {
+                const valuesGrid = document.getElementById('values-grid');
+                valuesGrid.innerHTML = '';
+                result.core_values.forEach(value => {
+                    const valueItem = document.createElement('div');
+                    valueItem.className = 'value-item';
+                    valueItem.textContent = value;
+                    valuesGrid.appendChild(valueItem);
+                });
+            }
+            
+            // Mission statement
+            if (result.mission_statement) {
+                document.getElementById('mission-text').textContent = result.mission_statement;
+                document.getElementById('mission-statement').style.display = 'block';
+            }
+            
+            // Candidate qualities
+            if (result.candidate_qualities && result.candidate_qualities.length > 0) {
+                const qualitiesList = document.getElementById('candidate-qualities');
+                qualitiesList.innerHTML = '';
+                result.candidate_qualities.forEach(quality => {
+                    const li = document.createElement('li');
+                    li.textContent = quality;
+                    qualitiesList.appendChild(li);
+                });
+                document.getElementById('candidate-profile').style.display = 'block';
+            }
+            
+            // Benefits
+            if (result.employee_benefits && result.employee_benefits.length > 0) {
+                const benefitsList = document.getElementById('benefits-list');
+                benefitsList.innerHTML = '';
+                result.employee_benefits.forEach(benefit => {
+                    const li = document.createElement('li');
+                    li.textContent = benefit;
+                    benefitsList.appendChild(li);
+                });
+                document.getElementById('benefits').style.display = 'block';
+            }
+            
+            // Company culture
+            if (result.company_culture) {
+                document.getElementById('culture-text').textContent = result.company_culture;
+                document.getElementById('company-culture').style.display = 'block';
+            }
+            
+            // Leadership insights
+            if (result.leadership_insights) {
+                document.getElementById('leadership-text').textContent = result.leadership_insights;
+                document.getElementById('leadership').style.display = 'block';
+            }
+        }
+
+        function displayPhoneScreenResults(result) {
+            // Interview process
+            if (result.interview_process) {
+                document.getElementById('process-text').textContent = result.interview_process;
+                document.getElementById('interview-process').style.display = 'block';
+            }
+            
+            // Behavioral questions
+            if (result.behavioral_questions && result.behavioral_questions.length > 0) {
+                const behavioralList = document.getElementById('behavioral-list');
+                behavioralList.innerHTML = '';
+                result.behavioral_questions.forEach(question => {
+                    const li = document.createElement('li');
+                    li.textContent = question;
+                    behavioralList.appendChild(li);
+                });
+                document.getElementById('behavioral-questions').style.display = 'block';
+            }
+            
+            // Technical questions
+            if (result.technical_questions && result.technical_questions.length > 0) {
+                const technicalList = document.getElementById('technical-list');
+                technicalList.innerHTML = '';
+                result.technical_questions.forEach(question => {
+                    const li = document.createElement('li');
+                    li.textContent = question;
+                    technicalList.appendChild(li);
+                });
+                document.getElementById('technical-questions').style.display = 'block';
+            }
+            
+            // Tips and advice
+            if (result.tips_and_advice && result.tips_and_advice.length > 0) {
+                const tipsList = document.getElementById('tips-list');
+                tipsList.innerHTML = '';
+                result.tips_and_advice.forEach(tip => {
+                    const li = document.createElement('li');
+                    li.textContent = tip;
+                    tipsList.appendChild(li);
+                });
+                document.getElementById('tips-advice').style.display = 'block';
+            }
+            
+            // Common challenges
+            if (result.common_challenges && result.common_challenges.length > 0) {
+                const challengesList = document.getElementById('challenges-list');
+                challengesList.innerHTML = '';
+                result.common_challenges.forEach(challenge => {
+                    const li = document.createElement('li');
+                    li.textContent = challenge;
+                    challengesList.appendChild(li);
+                });
+                document.getElementById('challenges').style.display = 'block';
+            }
+        }
+
+        function showNoResults() {
+            const companyCard = document.getElementById('company-card');
+            const noResults = document.getElementById('no-results');
+            
+            companyCard.style.display = 'none';
+            noResults.style.display = 'block';
+        }
+
+        function toggleCompany(companyId) {
+            const details = document.getElementById('company-details');
+            const icon = document.getElementById('company-icon');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                icon.textContent = '▲';
+            } else {
+                details.style.display = 'none';
+                icon.textContent = '▼';
+            }
+        }
+    </script>
 </body>
 </html>
